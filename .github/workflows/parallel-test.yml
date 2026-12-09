@@ -1,0 +1,29 @@
+name: CPU parallel test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  parallel-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - name: Record start, hold runner, record end
+        run: |
+          START=$(date +%s)
+          echo "shard=${{ matrix.shard }} cores=$(nproc) start=$START host=$(hostname)"
+          sleep 120
+          END=$(date +%s)
+          printf '{"shard": ${{ matrix.shard }}, "cores": %s, "start_epoch": %s, "end_epoch": %s}\n' "$(nproc)" "$START" "$END" > parallel-result.json
+          cat parallel-result.json
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: parallel-result-${{ matrix.shard }}
+          path: parallel-result.json
+          retention-days: 7
