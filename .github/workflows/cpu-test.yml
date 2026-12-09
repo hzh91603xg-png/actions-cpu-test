@@ -1,0 +1,38 @@
+name: CPU single test
+on:
+  workflow_dispatch:
+jobs:
+  cpu-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Show runner resources
+        run: |
+          echo "cores=$(nproc)"
+          free -h
+          uname -a
+          python3 --version
+      - name: CPU benchmark
+        run: |
+          python3 - <<'PY'
+          import json, time
+          start = time.time()
+          n = 200_000
+          sieve = bytearray(b"\x01") * (n + 1)
+          sieve[0:2] = b"\x00\x00"
+          for i in range(2, int(n ** 0.5) + 1):
+              if sieve[i]:
+                  sieve[i*i:n+1:i] = b"\x00" * ((n - i*i) // i + 1)
+          primes = sum(sieve)
+          elapsed = round(time.time() - start, 2)
+          result = {"primes_below_200000": primes, "seconds": elapsed}
+          with open("cpu-test-result.json", "w") as f:
+              json.dump(result, f)
+          print(result)
+          PY
+      - name: Upload tiny result artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-test-result
+          path: cpu-test-result.json
+          retention-days: 7
