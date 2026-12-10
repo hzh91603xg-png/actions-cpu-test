@@ -1,0 +1,72 @@
+name: painted-shard
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'painted-test/**'
+      - '.github/workflows/painted-shard.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        t: ['7.3', '8.1', '8.9', '9.7', '10.5']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        working-directory: painted-test
+        run: npm ci --no-audit --no-fund
+
+      - name: Render one frame sheet (t=${{ matrix.t }})
+        working-directory: painted-test
+        run: |
+          set -o pipefail
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$CHROME" ]; then
+            npx -y @puppeteer/browsers install chrome@stable --path "$HOME/.cache/puppeteer"
+            CHROME="$(ls -d $HOME/.cache/puppeteer/chrome/*/chrome-linux64/chrome | head -1)"
+          fi
+          echo "chrome=$CHROME"
+          echo "nproc=$(nproc)"
+          START=$(date +%s)
+          node render.mjs --sheet=${{ matrix.t }} --cols=1 --w=480 --out=out/check/actions-${{ matrix.t }}.jpg --chrome="$CHROME" --soft-gl 2>&1 | tee render.log
+          END=$(date +%s)
+          echo "wall_seconds=$((END-START))" | tee -a render.log
+          ls -la out/check/
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: painted-${{ matrix.t }}
+          path: |
+            painted-test/out/check/actions-${{ matrix.t }}.jpg
+            painted-test/render.log
+          if-no-files-found: warn
+
+      - name: Commit result back to results branch
+        if: success()
+        run: |
+          mkdir -p ../result-drop
+          cp painted-test/out/check/actions-${{ matrix.t }}.jpg ../result-drop/
+          cp painted-test/render.log ../result-drop/actions-${{ matrix.t }}.log
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B results-${{ matrix.t }}
+          mkdir -p results
+          cp ../result-drop/actions-${{ matrix.t }}.jpg results/
+          cp ../result-drop/actions-${{ matrix.t }}.log results/
+          git add results/
+          git commit -m "painted shard result t=${{ matrix.t }}"
+          git push -f origin results-${{ matrix.t }}
