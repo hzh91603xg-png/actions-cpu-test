@@ -1,4 +1,6 @@
 // render.mjs: renders studio.html in headless Chrome. Length and fps come from the page (PROJECT in src/config.js).
+// CPU model probe (temporary, 2026-12-17)
+try { const {execSync}=await import('node:child_process'); console.log('CPU_PROBE_BEGIN'); console.log(execSync('lscpu | head -n 30; grep -m1 "model name" /proc/cpuinfo; free -h; nproc').toString()); console.log('CPU_PROBE_END'); } catch(e) { console.log('CPU_PROBE_ERR', e.message); }
 //
 //   Look at it (open the images with your image viewer / Read tool):
 //     node render.mjs --sheet=0.5,1,1.5,2 [--cols=4] [--w=480] --out=out/check/a.jpg        contact sheet of chosen times
