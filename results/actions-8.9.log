@@ -1,0 +1,11 @@
+PROBE sheet=8.9 utc=2026-12-21T12:34:31.042Z host=ip-10-0-137-56
+PROBE cpus=4 model=Intel(R) Xeon(R) 6975P-C
+PROBE lscpu: CPU(s):                                  4;Model name:                              Intel(R) Xeon(R) 6975P-C;Thread(s) per core:                      2;Core(s) per socket:                      2;Socket(s):                               1;Virtualization:                          VT-x;Hypervisor vendor:                       KVM;Virtualization type:                     full;
+PROBE mem: Mem:           15700        1334       12892          45        1814       14365
+PROBE cgroup: {"/sys/fs/cgroup/cpu.max":"absent","/sys/fs/cgroup/cpu.stat":"usage_usec 20059360 | user_usec 12574278 | system_usec 7485081 | nice_usec 52000 | core_sched.force_idle_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0"}
+PROBE round=1 serial_ms=1027 worker_ms=998 parallel4_ms=1448 worker_ms=1412,1409,1411,1410 scaling=2.827
+PROBE round=2 serial_ms=1017 worker_ms=995 parallel4_ms=1457 worker_ms=1398,1417,1423,1425 scaling=2.793
+PROBE sustained wall_ms=60047 delivered_cores=3.904 steal_pct=0.000 chunks=2433,2421,2492,2432 total_miter=9778 miter_per_sec=162.84
+PROBE cgroup_after: {"/sys/fs/cgroup/cpu.max":"absent","/sys/fs/cgroup/cpu.stat":"usage_usec 273707071 | user_usec 265668990 | system_usec 8038081 | nice_usec 52000 | core_sched.force_idle_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0"}
+PROBE done utc=2026-12-21T12:35:36.054Z
+wall_seconds=65
