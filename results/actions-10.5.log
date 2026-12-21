@@ -1,0 +1,11 @@
+PROBE sheet=10.5 utc=2026-12-21T12:34:10.279Z host=runnervmee2he
+PROBE cpus=4 model=AMD EPYC 7763 64-Core Processor
+PROBE lscpu: CPU(s):                                  4;Model name:                              AMD EPYC 7763 64-Core Processor;Thread(s) per core:                      2;Core(s) per socket:                      2;Socket(s):                               1;Virtualization:                          AMD-V;Hypervisor vendor:                       Microsoft;Virtualization type:                     full;
+PROBE mem: Mem:           15983        1374       13123          43        1832       14608
+PROBE cgroup: {"/sys/fs/cgroup/cpu.max":"absent","/sys/fs/cgroup/cpu.stat":"usage_usec 37520000 | user_usec 18926000 | system_usec 18594000 | nice_usec 78000 | core_sched.force_idle_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0"}
+PROBE round=1 serial_ms=1530 worker_ms=1492 parallel4_ms=2074 worker_ms=2008,2018,2017,2026 scaling=2.946
+PROBE round=2 serial_ms=1523 worker_ms=1491 parallel4_ms=2619 worker_ms=2569,2161,2500,2491 scaling=2.322
+PROBE sustained wall_ms=60101 delivered_cores=3.896 steal_pct=0.000 chunks=1446,1481,1477,1454 total_miter=5858 miter_per_sec=97.47
+PROBE cgroup_after: {"/sys/fs/cgroup/cpu.max":"absent","/sys/fs/cgroup/cpu.stat":"usage_usec 299471000 | user_usec 278480000 | system_usec 20991000 | nice_usec 78000 | core_sched.force_idle_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0"}
+PROBE done utc=2026-12-21T12:35:18.144Z
+wall_seconds=68
