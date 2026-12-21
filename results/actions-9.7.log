@@ -1,0 +1,11 @@
+PROBE sheet=9.7 utc=2026-12-21T12:34:08.697Z host=runnervmee2he
+PROBE cpus=4 model=AMD EPYC 9V74 80-Core Processor
+PROBE lscpu: CPU(s):                                  4;Model name:                              AMD EPYC 9V74 80-Core Processor;Thread(s) per core:                      2;Core(s) per socket:                      2;Socket(s):                               1;Virtualization:                          AMD-V;Hypervisor vendor:                       Microsoft;Virtualization type:                     full;
+PROBE mem: Mem:           15983        1429       13069          44        1832       14553
+PROBE cgroup: {"/sys/fs/cgroup/cpu.max":"absent","/sys/fs/cgroup/cpu.stat":"usage_usec 27314000 | user_usec 14308000 | system_usec 13006000 | nice_usec 50000 | core_sched.force_idle_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0"}
+PROBE round=1 serial_ms=1219 worker_ms=1131 parallel4_ms=1581 worker_ms=1536,1541,1541,1537 scaling=2.936
+PROBE round=2 serial_ms=1150 worker_ms=1125 parallel4_ms=1588 worker_ms=1535,1551,1544,1542 scaling=2.901
+PROBE sustained wall_ms=60056 delivered_cores=3.907 steal_pct=0.000 chunks=2117,2117,2174,2171 total_miter=8579 miter_per_sec=142.85
+PROBE cgroup_after: {"/sys/fs/cgroup/cpu.max":"absent","/sys/fs/cgroup/cpu.stat":"usage_usec 282486000 | user_usec 268435000 | system_usec 14051000 | nice_usec 50000 | core_sched.force_idle_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0"}
+PROBE done utc=2026-12-21T12:35:14.306Z
+wall_seconds=66
