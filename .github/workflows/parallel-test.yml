@@ -2,6 +2,9 @@ name: CPU parallel test
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'parallel-trigger.txt'
 
 jobs:
   parallel-test:
@@ -17,7 +20,7 @@ jobs:
         run: |
           START=$(date +%s)
           echo "shard=${{ matrix.shard }} cores=$(nproc) start=$START host=$(hostname)"
-          sleep 120
+          sleep 600
           END=$(date +%s)
           printf '{"shard": ${{ matrix.shard }}, "cores": %s, "start_epoch": %s, "end_epoch": %s}\n' "$(nproc)" "$START" "$END" > parallel-result.json
           cat parallel-result.json
